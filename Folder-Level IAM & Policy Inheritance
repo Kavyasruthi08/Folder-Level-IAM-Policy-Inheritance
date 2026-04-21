@@ -1,0 +1,89 @@
+📁 Folder-Level IAM & Policy Inheritance
+🎯 Objective
+
+To create a Folder, assign IAM roles at the folder level, and understand how permissions are inherited by projects in Google Cloud.
+
+🧠 What This Means (Very Simple)
+
+Google Cloud hierarchy looks like this:
+
+Organization
+   ↓
+ Folder
+   ↓
+ Project
+   ↓
+ Resources (VM, Storage, etc.)
+
+👉 If you give permission at Folder level
+➡️ All projects inside that folder automatically get it
+
+This is called Policy Inheritance
+
+🚀 COMPLETE STEP-BY-STEP GUIDE
+✅ Step 1: Open Resource Manager
+Go to:
+Navigation Menu (☰) → IAM & Admin → Manage Resources
+✅ Step 2: Create Folder
+🔹 Create New Folder
+Click:
+👉 Create Folder
+🔹 Fill Details
+Field	Value
+Folder Name	test-folder
+Organization	Select your organization
+
+👉 Click Create
+
+📁 Folder Created 🎉
+✅ Step 3: Create Project Inside Folder
+Click:
+👉 Create Project
+🔹 Configure Project
+Field	Value
+Project Name	project-in-folder
+Location	Select test-folder
+
+👉 Click Create
+
+🏗️ Project Created Inside Folder
+✅ Step 4: Assign IAM Role at Folder Level
+Go back to:
+Manage Resources
+Click:
+👉 test-folder
+🔹 Open IAM for Folder
+Click:
+👉 Permissions tab
+Click:
+👉 Grant Access
+🔹 Add User
+Field	Value
+New principal	testuser@gmail.com
+🔹 Assign Role
+
+Choose:
+
+Viewer
+
+👉 Click Save
+
+🔐 Folder-Level Permission Applied
+✅ Step 5: Verify Policy Inheritance
+Open:
+👉 project-in-folder
+Go to:
+IAM & Admin → IAM
+🔍 Check:
+
+You will see:
+
+testuser@gmail.com already has Viewer role
+
+👉 Even though you didn’t assign it at project level!
+
+🎉 DONE!
+🔁 What Just Happened
+You gave permission at Folder level
+That permission was:
+👉 Automatically applied to all projects inside it
